@@ -32,6 +32,7 @@ OAuth 2.1 authorization code flow with PKCE (S256), dynamic client registration,
 - No real accounts. Each sign in creates a new demo designer.
 - Projects live in memory and reset when the function restarts.
 - Single use of codes is tracked per instance. A real server would store this.
+- Tokens cannot be revoked and an old refresh token works until it expires. A real server would store and rotate them.
 - Images are to scale outlines.
 
 ## Run

@@ -96,6 +96,14 @@ describe("sign in", () => {
   });
 });
 
+describe("resource indicator", () => {
+  it("refuses a resource that only looks like this server", async () => {
+    const { request } = await signIn();
+    const response = await approve(form("/oauth/authorize", { ...request, resource: `${origin}.example/api/mcp` }));
+    expect(response.status).toBe(400);
+  });
+});
+
 describe("mcp endpoint", () => {
   it("asks anonymous callers to sign in", async () => {
     const { response } = await rpc(null, "tools/list", {});

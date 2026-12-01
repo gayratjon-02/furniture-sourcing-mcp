@@ -26,7 +26,9 @@ async function readRequest(origin: string, params: URLSearchParams) {
     return { error: "PKCE with S256 is required." };
   }
   const resource = params.get("resource");
-  if (resource && !resource.startsWith(origin)) return { error: "This server cannot issue tokens for that resource." };
+  if (resource && resource.replace(/\/$/, "") !== resourceUrl(origin)) {
+    return { error: "This server cannot issue tokens for that resource." };
+  }
 
   return { clientName: String(client.name), redirectUri };
 }
